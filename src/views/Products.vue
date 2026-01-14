@@ -8,12 +8,12 @@
       :key="product.id"
     >
       <div>
-        <h4>{{ product.name }}</h4>
+        <h4>{{ product.id }}</h4>
         <p>₹{{ product.price }}</p>
       </div>
 
       <button @click="addToCart(product.id)">
-        Add to Cart
+        Add to Cart.
       </button>
     </div>
   </div>
@@ -41,11 +41,11 @@ export default {
       this.products = res.data;
     },
 
-    async addToCart(productId) {
+    async addToCart() {
       await axios.post(
         "http://127.0.0.1:8000/api/add-to-cart",
         {
-          id: productId,
+          product_id: 1,
           qty: 1
         }
       );
